@@ -1,0 +1,887 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --pk1:#fff0f5;--pk2:#ffd6e7;--pk3:#ffaecf;--pk4:#ff85b3;--pk5:#e8527a;
+    --pk6:#c2185b;--cream:#fffbfc;--lavender:#f3e5f5;--mint:#e8f5e9;
+    --text:#5c2d4a;--text2:#8b4a6b;--text3:#b07090;
+    --white:#ffffff;--shadow:rgba(255,105,170,0.18);
+    --r:16px;--r2:24px;--r3:32px;
+  }
+  body{font-family:'Nunito',sans-serif;background:var(--pk1);color:var(--text);min-height:100vh}
+
+  .app{display:flex;flex-direction:column;min-height:100vh}
+
+  /* NAV */
+  .nav{background:var(--white);border-bottom:2px solid var(--pk2);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px var(--shadow)}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:22px;color:var(--pk5);cursor:pointer}
+  .nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--pk3),var(--pk4));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-link{padding:8px 16px;border-radius:20px;font-size:14px;font-weight:600;color:var(--text2);cursor:pointer;transition:.2s;border:none;background:none}
+  .nav-link:hover{background:var(--pk2);color:var(--pk5)}
+  .nav-link.active{background:var(--pk3);color:var(--white)}
+  .nav-actions{display:flex;gap:10px;align-items:center}
+  .btn{padding:9px 20px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:.2s;font-family:'Nunito',sans-serif}
+  .btn-outline{background:none;border:2px solid var(--pk3);color:var(--pk5)}
+  .btn-outline:hover{background:var(--pk2)}
+  .btn-pink{background:linear-gradient(135deg,var(--pk4),var(--pk5));color:var(--white);box-shadow:0 4px 12px var(--shadow)}
+  .btn-pink:hover{transform:translateY(-1px);box-shadow:0 6px 18px var(--shadow)}
+
+  /* PAGES */
+  .page{display:none;flex:1}
+  .page.active{display:block}
+
+  /* HOME PAGE */
+  .hero{background:linear-gradient(160deg,var(--pk2) 0%,var(--lavender) 50%,var(--pk1) 100%);padding:60px 40px 40px;text-align:center;position:relative;overflow:hidden}
+  .hero-floats{position:absolute;inset:0;pointer-events:none}
+  .float{position:absolute;font-size:32px;animation:float 4s ease-in-out infinite;opacity:.7}
+  .float:nth-child(1){top:10%;left:5%;animation-delay:0s}
+  .float:nth-child(2){top:20%;right:8%;animation-delay:.8s}
+  .float:nth-child(3){bottom:15%;left:12%;animation-delay:1.6s}
+  .float:nth-child(4){top:50%;right:5%;animation-delay:2.4s}
+  .float:nth-child(5){bottom:20%;right:15%;animation-delay:.4s}
+  .float:nth-child(6){top:30%;left:20%;animation-delay:1.2s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+  .hero-tag{display:inline-block;background:var(--pk3);color:var(--white);padding:5px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:16px}
+  .hero h1{font-family:'Quicksand',sans-serif;font-size:48px;font-weight:700;color:var(--text);line-height:1.1;margin-bottom:16px}
+  .hero h1 span{color:var(--pk5)}
+  .hero p{font-size:17px;color:var(--text2);max-width:500px;margin:0 auto 32px;line-height:1.6}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn-lg{padding:14px 32px;font-size:16px;border-radius:28px}
+
+  .features{padding:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:900px;margin:0 auto;width:100%}
+  .feat-card{background:var(--white);border-radius:var(--r2);padding:24px;border:2px solid var(--pk2);text-align:center;transition:.2s;cursor:pointer}
+  .feat-card:hover{border-color:var(--pk3);transform:translateY(-4px);box-shadow:0 8px 24px var(--shadow)}
+  .feat-icon{font-size:36px;margin-bottom:12px}
+  .feat-card h3{font-family:'Quicksand',sans-serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:8px}
+  .feat-card p{font-size:13px;color:var(--text3);line-height:1.5}
+
+  .mascots{padding:20px 40px 40px;text-align:center}
+  .mascots h2{font-family:'Quicksand',sans-serif;font-size:26px;font-weight:700;color:var(--text);margin-bottom:24px}
+  .mascot-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+  .mascot{background:var(--white);border-radius:var(--r2);padding:20px 24px;border:2px solid var(--pk2);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:.2s;min-width:110px}
+  .mascot:hover{border-color:var(--pk4);transform:scale(1.05)}
+  .mascot-emoji{font-size:40px}
+  .mascot-name{font-size:13px;font-weight:700;color:var(--text2)}
+
+  /* GAME PAGE */
+  .game-layout{display:flex;gap:0;min-height:calc(100vh - 64px);background:var(--pk1)}
+  .sidebar{width:240px;background:var(--white);border-right:2px solid var(--pk2);padding:20px;display:flex;flex-direction:column;gap:16px;flex-shrink:0}
+  .sidebar h3{font-family:'Quicksand',sans-serif;font-size:16px;font-weight:700;color:var(--text);border-bottom:2px solid var(--pk2);padding-bottom:8px}
+  .player-card{background:var(--pk1);border-radius:var(--r);padding:12px;border:1.5px solid var(--pk2)}
+  .player-info{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .player-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--pk2);border:2px solid var(--pk3)}
+  .player-name{font-weight:700;font-size:14px;color:var(--text)}
+  .player-rating{font-size:12px;color:var(--text3)}
+  .timer{background:var(--pk5);color:var(--white);border-radius:10px;padding:8px;text-align:center;font-size:22px;font-weight:800;font-family:'Quicksand',sans-serif;letter-spacing:2px}
+  .timer.low{background:#c0392b;animation:pulse .8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+  .game-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:16px}
+  .board-wrap{position:relative;background:var(--white);border-radius:var(--r2);padding:16px;border:3px solid var(--pk3);box-shadow:0 8px 32px var(--shadow)}
+  .board-labels{display:flex;margin-bottom:4px;padding-left:28px;gap:0}
+  .board-label{width:56px;text-align:center;font-size:11px;font-weight:700;color:var(--text3)}
+  .board-row{display:flex;align-items:center}
+  .board-row-num{width:24px;font-size:11px;font-weight:700;color:var(--text3);text-align:center}
+  .board-grid{display:inline-grid;grid-template-columns:repeat(8,56px);grid-template-rows:repeat(8,56px);border:2px solid var(--pk3);border-radius:8px;overflow:hidden}
+  .sq{width:56px;height:56px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:.1s;font-size:30px;user-select:none}
+  .sq.light{background:#fff0f5}
+  .sq.dark{background:#f4a0c0}
+  .sq:hover{filter:brightness(.93)}
+  .sq.selected{box-shadow:inset 0 0 0 4px #e8527a!important;background:#ffd6e7!important}
+  .sq.valid-move::after{content:'';position:absolute;width:22px;height:22px;background:rgba(232,82,122,.5);border-radius:50%;pointer-events:none}
+  .sq.valid-capture::after{content:'';position:absolute;inset:3px;border:4px solid rgba(232,82,122,.7);border-radius:50%;pointer-events:none}
+  .sq.last-move{background:rgba(255,180,210,.6)!important}
+  .sq.check{background:rgba(232,82,122,.6)!important}
+
+  .piece{font-size:32px;cursor:grab;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));transition:.1s}
+  .piece:hover{transform:scale(1.12)}
+  .piece.dragging{transform:scale(1.18);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+
+  .game-info{background:var(--white);border-radius:var(--r);padding:14px;border:1.5px solid var(--pk2);font-size:14px;color:var(--text2);text-align:center;min-width:200px}
+  .game-info strong{color:var(--pk5);font-size:16px}
+
+  .moves-panel{width:220px;background:var(--white);border-left:2px solid var(--pk2);padding:20px;display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+  .move-list{flex:1;overflow-y:auto;max-height:320px;display:flex;flex-direction:column;gap:3px}
+  .move-row{display:flex;gap:6px;align-items:center;padding:3px 0}
+  .move-num{font-size:12px;color:var(--text3);width:20px;text-align:right}
+  .move-item{flex:1;padding:3px 8px;border-radius:6px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;transition:.15s}
+  .move-item:hover{background:var(--pk2);color:var(--pk5)}
+  .move-item.current{background:var(--pk3);color:var(--white)}
+  .eval-bar{height:8px;border-radius:4px;background:var(--pk2);overflow:hidden}
+  .eval-fill{height:100%;background:linear-gradient(90deg,var(--pk4),var(--pk5));border-radius:4px;transition:width .4s}
+
+  .captured{display:flex;flex-wrap:wrap;gap:2px;min-height:28px}
+  .cap-piece{font-size:18px;opacity:.7}
+
+  /* LEARN PAGE */
+  .learn-page{padding:32px 40px}
+  .learn-page h2{font-family:'Quicksand',sans-serif;font-size:30px;font-weight:700;color:var(--text);margin-bottom:8px}
+  .learn-page .subtitle{color:var(--text2);margin-bottom:28px;font-size:15px}
+  .lessons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .lesson-card{background:var(--white);border-radius:var(--r2);border:2px solid var(--pk2);overflow:hidden;cursor:pointer;transition:.2s}
+  .lesson-card:hover{transform:translateY(-4px);border-color:var(--pk3);box-shadow:0 8px 24px var(--shadow)}
+  .lesson-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative}
+  .lesson-thumb.t1{background:linear-gradient(135deg,#ffd6e7,#ffaecf)}
+  .lesson-thumb.t2{background:linear-gradient(135deg,#f3e5f5,#e1bee7)}
+  .lesson-thumb.t3{background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+  .lesson-thumb.t4{background:linear-gradient(135deg,#fff9c4,#fff176)}
+  .lesson-body{padding:16px}
+  .lesson-tag{display:inline-block;background:var(--pk2);color:var(--pk5);padding:3px 10px;border-radius:10px;font-size:11px;font-weight:700;margin-bottom:8px}
+  .lesson-card h4{font-family:'Quicksand',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px}
+  .lesson-card p{font-size:13px;color:var(--text3);line-height:1.5}
+  .lesson-meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .stars{color:var(--pk4);font-size:14px}
+  .diff{font-size:12px;color:var(--text3)}
+  .progress-bar{height:6px;background:var(--pk2);border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--pk3),var(--pk4));border-radius:3px}
+
+  /* RESULTS PAGE */
+  .results-page{padding:32px 40px}
+  .results-page h2{font-family:'Quicksand',sans-serif;font-size:30px;font-weight:700;color:var(--text);margin-bottom:24px}
+  .results-list{display:flex;flex-direction:column;gap:16px;max-width:720px}
+  .result-card{background:var(--white);border-radius:var(--r2);border:2px solid var(--pk2);padding:20px;display:flex;gap:20px;align-items:center;cursor:pointer;transition:.2s}
+  .result-card:hover{border-color:var(--pk3);box-shadow:0 4px 16px var(--shadow)}
+  .result-badge{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+  .badge-win{background:#c8f7dc}
+  .badge-loss{background:#ffd6e7}
+  .badge-draw{background:#fff3e0}
+  .result-info{flex:1}
+  .result-info h4{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px}
+  .result-info .meta{font-size:13px;color:var(--text3)}
+  .result-outcome{text-align:right}
+  .outcome-win{color:#27ae60;font-weight:800;font-size:15px}
+  .outcome-loss{color:var(--pk5);font-weight:800;font-size:15px}
+  .outcome-draw{color:#e67e22;font-weight:800;font-size:15px}
+  .result-rating{font-size:13px;margin-top:4px}
+  .rating-up{color:#27ae60}
+  .rating-down{color:var(--pk5)}
+
+  /* PROFILE / AUTH */
+  .auth-wrap{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 64px);padding:40px}
+  .auth-card{background:var(--white);border-radius:var(--r3);border:2px solid var(--pk2);padding:40px;max-width:400px;width:100%;text-align:center;box-shadow:0 8px 32px var(--shadow)}
+  .auth-mascot{font-size:64px;margin-bottom:16px;animation:float 3s ease-in-out infinite}
+  .auth-card h2{font-family:'Quicksand',sans-serif;font-size:26px;font-weight:700;color:var(--text);margin-bottom:8px}
+  .auth-card p{font-size:14px;color:var(--text2);margin-bottom:24px}
+  .input-wrap{margin-bottom:14px;text-align:left}
+  .input-wrap label{font-size:13px;font-weight:700;color:var(--text2);display:block;margin-bottom:5px}
+  .input-wrap input{width:100%;padding:11px 16px;border-radius:12px;border:2px solid var(--pk2);font-size:15px;font-family:'Nunito',sans-serif;background:var(--pk1);color:var(--text);outline:none;transition:.2s}
+  .input-wrap input:focus{border-color:var(--pk4);background:var(--white)}
+  .auth-or{display:flex;align-items:center;gap:10px;margin:16px 0;font-size:13px;color:var(--text3)}
+  .auth-or::before,.auth-or::after{content:'';flex:1;height:1px;background:var(--pk2)}
+  .social-btn{width:100%;padding:10px;border-radius:12px;border:2px solid var(--pk2);background:var(--white);font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s;margin-bottom:8px}
+  .social-btn:hover{border-color:var(--pk3);background:var(--pk1)}
+
+  /* MODAL */
+  .modal-bg{position:fixed;inset:0;background:rgba(92,45,74,.35);display:none;align-items:center;justify-content:center;z-index:200}
+  .modal-bg.open{display:flex}
+  .modal{background:var(--white);border-radius:var(--r3);padding:36px;max-width:420px;width:90%;text-align:center;border:2px solid var(--pk3);box-shadow:0 16px 48px var(--shadow);animation:popIn .3s ease}
+  @keyframes popIn{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+  .modal h2{font-family:'Quicksand',sans-serif;font-size:28px;font-weight:700;color:var(--text);margin-bottom:10px}
+  .modal p{font-size:15px;color:var(--text2);margin-bottom:24px;line-height:1.6}
+  .modal-emoji{font-size:64px;margin-bottom:16px}
+  .modal-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  .toast{position:fixed;bottom:24px;right:24px;background:var(--pk5);color:var(--white);padding:12px 22px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 4px 16px var(--shadow);z-index:300;animation:slideIn .3s ease;display:none}
+  .toast.show{display:block}
+  @keyframes slideIn{0%{transform:translateX(100px);opacity:0}100%{transform:translateX(0);opacity:1}}
+
+  .new-game-options{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+  .game-opt{background:var(--pk1);border:2px solid var(--pk2);border-radius:var(--r);padding:14px 18px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:14px;text-align:left}
+  .game-opt:hover{border-color:var(--pk4);background:var(--pk2)}
+  .game-opt .opt-icon{font-size:32px}
+  .game-opt h4{font-weight:700;font-size:15px;color:var(--text)}
+  .game-opt p{font-size:13px;color:var(--text3)}
+  .game-opt.selected{border-color:var(--pk5);background:var(--pk2)}
+
+  .profile-page{padding:32px 40px;max-width:800px}
+  .profile-header{display:flex;align-items:center;gap:24px;background:var(--white);border-radius:var(--r2);border:2px solid var(--pk2);padding:24px;margin-bottom:24px}
+  .profile-avatar{width:80px;height:80px;border-radius:50%;border:4px solid var(--pk3);display:flex;align-items:center;justify-content:center;font-size:44px;background:var(--pk2)}
+  .profile-name{font-family:'Quicksand',sans-serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:4px}
+  .profile-rating{font-size:15px;color:var(--text2)}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+  .stat-box{background:var(--white);border-radius:var(--r);border:2px solid var(--pk2);padding:14px;text-align:center}
+  .stat-val{font-family:'Quicksand',sans-serif;font-size:26px;font-weight:700;color:var(--pk5);margin-bottom:4px}
+  .stat-lbl{font-size:12px;color:var(--text3)}
+</style>
+
+<div class="app">
+  <nav class="nav">
+    <div class="nav-logo" onclick="goPage('home')">
+      <div class="nav-logo-icon">♛</div>
+      Chess
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="goPage('home',this)">Trang chủ</button>
+      <button class="nav-link" onclick="goPage('game',this)">Chơi</button>
+      <button class="nav-link" onclick="goPage('learn',this)">Học</button>
+      <button class="nav-link" onclick="goPage('results',this)">Kết quả</button>
+      <button class="nav-link" onclick="goPage('profile',this)">Hồ sơ</button>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="openModal('login')">Đăng nhập</button>
+      <button class="btn btn-pink" onclick="openModal('register')">Đăng ký</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="pg-home" class="page active">
+    <div class="hero">
+      <div class="hero-floats">
+        <div class="float">🌸</div><div class="float">🎀</div><div class="float">🐱</div>
+        <div class="float">⭐</div><div class="float">💕</div><div class="float">☁️</div>
+      </div>
+      <div class="hero-tag">✨ Cờ vua Của Nhi</div>
+      <h1>Chào mừng đến với<br><span>KawaiiChess</span> 🌸</h1>
+      <p>Khám phá cờ vua theo phong cách Sanrio — dịu dàng, đáng yêu và đầy màu hồng. Cùng Hello Kitty, Cinnamoroll và Kuromi chinh phục bàn cờ nhé!</p>
+      <div class="hero-btns">
+        <button class="btn btn-pink btn-lg" onclick="openModal('newgame')">🎮 Chơi ngay</button>
+        <button class="btn btn-outline btn-lg" onclick="goPage('learn')">📚 Học cờ vua</button>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feat-card" onclick="openModal('newgame')">
+        <div class="feat-icon">♟️</div>
+        <h3>Tạo ván cờ mới</h3>
+        <p>Chơi với bạn bè, máy tính hoặc tham gia giải đấu hàng ngày</p>
+      </div>
+      <div class="feat-card" onclick="goPage('learn')">
+        <div class="feat-icon">📖</div>
+        <h3>Bài học từ sai lầm</h3>
+        <p>AI phân tích nước đi của bạn và gợi ý cải thiện</p>
+      </div>
+      <div class="feat-card" onclick="goPage('results')">
+        <div class="feat-icon">🏆</div>
+        <h3>Xem lại trận đấu</h3>
+        <p>Replay và phân tích mọi ván cờ bạn đã chơi</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">👑</div>
+        <h3>Bảng xếp hạng</h3>
+        <p>Cạnh tranh với người chơi toàn cầu và leo rank</p>
+      </div>
+    </div>
+    <div class="mascots">
+      <h2>🎀 Chọn linh vật cờ vua của bạn</h2>
+      <div class="mascot-row">
+        <div class="mascot" onclick="chooseMascot('kitty')"><div class="mascot-emoji">🐱</div><div class="mascot-name">Hello Kitty</div></div>
+        <div class="mascot" onclick="chooseMascot('cinna')"><div class="mascot-emoji">☁️</div><div class="mascot-name">Cinnamoroll</div></div>
+        <div class="mascot" onclick="chooseMascot('melody')"><div class="mascot-emoji">🐰</div><div class="mascot-name">My Melody</div></div>
+        <div class="mascot" onclick="chooseMascot('kuromi')"><div class="mascot-emoji">🖤</div><div class="mascot-name">Kuromi</div></div>
+        <div class="mascot" onclick="chooseMascot('pompom')"><div class="mascot-emoji">🐶</div><div class="mascot-name">Pompompurin</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME PAGE -->
+  <div id="pg-game" class="page">
+    <div class="game-layout">
+      <div class="sidebar">
+        <h3>♟️ Ván cờ</h3>
+        <div class="player-card">
+          <div class="player-info">
+            <div class="player-avatar">🖤</div>
+            <div><div class="player-name">Kuromi</div><div class="player-rating">⭐ 1450</div></div>
+          </div>
+          <div class="timer" id="t-black">05:00</div>
+        </div>
+        <div style="text-align:center;font-size:13px;color:var(--text3);padding:4px 0">vs</div>
+        <div class="player-card">
+          <div class="player-info">
+            <div class="player-avatar">🐱</div>
+            <div><div class="player-name">Bạn (Kitty)</div><div class="player-rating">⭐ 1320</div></div>
+          </div>
+          <div class="timer" id="t-white">05:00</div>
+        </div>
+        <h3>♔ Quân bị bắt</h3>
+        <div style="font-size:12px;color:var(--text3);margin-top:-6px">Đen bắt được:</div>
+        <div class="captured" id="cap-black"></div>
+        <div style="font-size:12px;color:var(--text3)">Trắng bắt được:</div>
+        <div class="captured" id="cap-white"></div>
+        <div style="flex:1"></div>
+        <button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="openModal('newgame')">🔄 Ván mới</button>
+        <button class="btn" style="width:100%;background:var(--pk2);color:var(--pk5);border:none;padding:9px;border-radius:16px;font-weight:700;font-family:Nunito,sans-serif;cursor:pointer" onclick="flipBoard()">🔃 Lật bàn</button>
+      </div>
+
+      <div class="game-center">
+        <div class="game-info">Lượt: <strong id="turn-info">Trắng (Bạn)</strong> · Nước <strong id="move-count">1</strong></div>
+        <div class="board-wrap">
+          <div class="board-labels" id="col-labels"></div>
+          <div id="board-rows"></div>
+        </div>
+        <div style="display:flex;gap:12px">
+          <button class="btn btn-outline" onclick="undoMove()">↩ Hoàn tác</button>
+          <button class="btn btn-outline" onclick="openModal('resign')">🏳️ Thua cuộc</button>
+          <button class="btn btn-outline" onclick="openModal('draw')">🤝 Hòa cờ</button>
+        </div>
+      </div>
+
+      <div class="moves-panel">
+        <h3>📋 Nước đi</h3>
+        <div style="font-size:12px;color:var(--text3);margin-top:-6px">Đánh giá vị trí</div>
+        <div class="eval-bar"><div class="eval-fill" id="eval-fill" style="width:50%"></div></div>
+        <div class="move-list" id="move-list">
+          <div style="text-align:center;color:var(--text3);font-size:13px;padding:20px 0">Chưa có nước đi nào.</div>
+        </div>
+        <button class="btn btn-outline" style="width:100%;font-size:13px" onclick="analyzGame()">🔍 Phân tích ván cờ</button>
+        <div id="hint-box" style="display:none;background:var(--pk1);border-radius:10px;border:1.5px solid var(--pk2);padding:10px;font-size:13px;color:var(--text2);line-height:1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEARN PAGE -->
+  <div id="pg-learn" class="page">
+    <div class="learn-page">
+      <h2>📚 Học cờ vua cùng Sanrio</h2>
+      <div class="subtitle">Nâng cao kỹ năng qua các bài học vui nhộn từ Kitty và bạn bè ✨</div>
+      <div class="lessons-grid">
+        <div class="lesson-card" onclick="openLesson('Khai cuộc cơ bản')">
+          <div class="lesson-thumb t1">♟️</div>
+          <div class="lesson-body">
+            <span class="lesson-tag">Mới bắt đầu</span>
+            <h4>Khai cuộc cơ bản</h4>
+            <p>Hello Kitty dạy bạn cách kiểm soát trung tâm và phát triển quân</p>
+            <div class="lesson-meta"><div class="stars">★★★☆☆</div><span class="diff">15 phút</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+          </div>
+        </div>
+        <div class="lesson-card" onclick="openLesson('Chiến thuật Đinh')">
+          <div class="lesson-thumb t2">📌</div>
+          <div class="lesson-body">
+            <span class="lesson-tag">Trung cấp</span>
+            <h4>Chiến thuật Đinh (Pin)</h4>
+            <p>Cinnamoroll hướng dẫn ghim quân địch vào vua hoặc hậu</p>
+            <div class="lesson-meta"><div class="stars">★★★★☆</div><span class="diff">20 phút</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+          </div>
+        </div>
+        <div class="lesson-card" onclick="openLesson('Sai lầm thường gặp')">
+          <div class="lesson-thumb t3">⚠️</div>
+          <div class="lesson-body">
+            <span class="lesson-tag">Từ sai lầm</span>
+            <h4>10 sai lầm phổ biến</h4>
+            <p>Kuromi chỉ ra những lỗi nghiêm trọng nhất mà người mới hay mắc</p>
+            <div class="lesson-meta"><div class="stars">★★★★★</div><span class="diff">25 phút</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+          </div>
+        </div>
+        <div class="lesson-card" onclick="openLesson('Tàn cuộc Vua + Hậu')">
+          <div class="lesson-thumb t4">♛</div>
+          <div class="lesson-body">
+            <span class="lesson-tag">Nâng cao</span>
+            <h4>Tàn cuộc Vua + Hậu</h4>
+            <p>My Melody dạy cách chiếu hết với Hậu trong tàn cuộc</p>
+            <div class="lesson-meta"><div class="stars">★★★★☆</div><span class="diff">30 phút</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="lesson-card" onclick="openLesson('Fork - Nước đôi công')">
+          <div class="lesson-thumb t1">⚔️</div>
+          <div class="lesson-body">
+            <span class="lesson-tag">Chiến thuật</span>
+            <h4>Fork — Nước đôi công</h4>
+            <p>Pompompurin dạy bạn tấn công 2 quân cùng lúc để được lợi</p>
+            <div class="lesson-meta"><div class="stars">★★★☆☆</div><span class="diff">18 phút</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+          </div>
+        </div>
+        <div class="lesson-card" onclick="openLesson('Bảo vệ Vua')">
+          <div class="lesson-thumb t2">🛡️</div>
+          <div class="lesson-body">
+            <span class="lesson-tag">Phòng thủ</span>
+            <h4>Bảo vệ Vua an toàn</h4>
+            <p>Hướng dẫn nhập thành và tạo vị trí an toàn cho Vua</p>
+            <div class="lesson-meta"><div class="stars">★★★★☆</div><span class="diff">22 phút</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS PAGE -->
+  <div id="pg-results" class="page">
+    <div class="results-page">
+      <h2>🏆 Kết quả trận đấu</h2>
+      <div class="results-list" id="results-list">
+        <div class="result-card" onclick="openModal('replay')">
+          <div class="result-badge badge-win">🎀</div>
+          <div class="result-info">
+            <h4>vs Kuromi (Máy - Trung bình)</h4>
+            <div class="meta">Hôm nay · 23 nước · 04:32</div>
+          </div>
+          <div class="result-outcome">
+            <div class="outcome-win">THẮNG</div>
+            <div class="result-rating rating-up">+12 ⭐</div>
+          </div>
+        </div>
+        <div class="result-card" onclick="openModal('replay')">
+          <div class="result-badge badge-loss">💔</div>
+          <div class="result-info">
+            <h4>vs CinnaBot (Máy - Khó)</h4>
+            <div class="meta">Hôm qua · 41 nước · 09:15</div>
+          </div>
+          <div class="result-outcome">
+            <div class="outcome-loss">THUA</div>
+            <div class="result-rating rating-down">-8 ⭐</div>
+          </div>
+        </div>
+        <div class="result-card" onclick="openModal('replay')">
+          <div class="result-badge badge-draw">🌸</div>
+          <div class="result-info">
+            <h4>vs MelodyKnight (Người chơi)</h4>
+            <div class="meta">2 ngày trước · 57 nước · 14:02</div>
+          </div>
+          <div class="result-outcome">
+            <div class="outcome-draw">HÒA</div>
+            <div class="result-rating" style="color:#e67e22">+0 ⭐</div>
+          </div>
+        </div>
+        <div class="result-card" onclick="openModal('replay')">
+          <div class="result-badge badge-win">🎀</div>
+          <div class="result-info">
+            <h4>vs PomPomRookie (Người chơi)</h4>
+            <div class="meta">3 ngày trước · 18 nước · 02:47</div>
+          </div>
+          <div class="result-outcome">
+            <div class="outcome-win">THẮNG</div>
+            <div class="result-rating rating-up">+15 ⭐</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="pg-profile" class="page">
+    <div class="profile-page">
+      <div class="profile-header">
+        <div class="profile-avatar">🐱</div>
+        <div>
+          <div class="profile-name">KittyQueen2025</div>
+          <div class="profile-rating">Hạng: 1320 ⭐ · Cấp độ: Bạc 🥈</div>
+          <div style="font-size:13px;color:var(--text3);margin-top:4px">Thành viên từ tháng 1, 2025 · Việt Nam 🇻🇳</div>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-val">124</div><div class="stat-lbl">Ván đã chơi</div></div>
+        <div class="stat-box"><div class="stat-val">68%</div><div class="stat-lbl">Tỷ lệ thắng</div></div>
+        <div class="stat-box"><div class="stat-val">14</div><div class="stat-lbl">Chuỗi thắng</div></div>
+        <div class="stat-box"><div class="stat-val">6</div><div class="stat-lbl">Bài học xong</div></div>
+      </div>
+      <div class="lessons-grid" style="max-width:600px">
+        <div class="feat-card">
+          <div class="feat-icon">🎯</div>
+          <h3>Bài tập hàng ngày</h3>
+          <p>3/3 hoàn thành hôm nay · Streak: 🔥 7 ngày</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🏅</div>
+          <h3>Thành tích</h3>
+          <p>8 huy hiệu · Mới nhất: Chiến lược gia 🌸</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="modal-login">
+  <div class="modal">
+    <div class="modal-emoji">🐱</div>
+    <h2>Chào mừng trở lại!</h2>
+    <p>Đăng nhập để tiếp tục hành trình cờ vua của bạn ✨</p>
+    <div class="input-wrap"><label>Email</label><input type="email" placeholder="kitty@example.com"></div>
+    <div class="input-wrap"><label>Mật khẩu</label><input type="password" placeholder="••••••••"></div>
+    <button class="btn btn-pink" style="width:100%;margin-bottom:12px;padding:12px;font-size:15px" onclick="closeModal('login');showToast('Đăng nhập thành công! 🎀')">Đăng nhập</button>
+    <div class="auth-or">hoặc</div>
+    <button class="social-btn">🌐 Tiếp tục với Google</button>
+    <button class="social-btn">🔵 Tiếp tục với Facebook</button>
+    <button class="btn btn-outline" style="margin-top:12px;padding:9px 24px" onclick="closeModal('login')">Đóng</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-register">
+  <div class="modal">
+    <div class="modal-emoji">🌸</div>
+    <h2>Tạo tài khoản mới</h2>
+    <p>Gia nhập cộng đồng KawaiiChess cùng hàng nghìn cô gái yêu cờ vua 💕</p>
+    <div class="input-wrap"><label>Tên hiển thị</label><input type="text" placeholder="KittyChessQueen"></div>
+    <div class="input-wrap"><label>Email</label><input type="email" placeholder="kitty@example.com"></div>
+    <div class="input-wrap"><label>Mật khẩu</label><input type="password" placeholder="••••••••"></div>
+    <button class="btn btn-pink" style="width:100%;margin-bottom:12px;padding:12px;font-size:15px" onclick="closeModal('register');showToast('Tạo tài khoản thành công! 🎉')">Đăng ký ngay</button>
+    <button class="btn btn-outline" onclick="closeModal('register')">Đóng</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-newgame">
+  <div class="modal">
+    <div class="modal-emoji">♟️</div>
+    <h2>Tạo ván cờ mới</h2>
+    <p>Chọn đối thủ và thời gian chơi của bạn nhé! 🎮</p>
+    <div class="new-game-options">
+      <div class="game-opt selected" onclick="selectOpt(this)">
+        <div class="opt-icon">🤖</div>
+        <div><h4>Chơi với máy</h4><p>Máy tính Sanrio AI · Có thể chọn độ khó</p></div>
+      </div>
+      <div class="game-opt" onclick="selectOpt(this)">
+        <div class="opt-icon">👥</div>
+        <div><h4>Chơi với bạn bè</h4><p>Mời bạn qua link hoặc mã phòng</p></div>
+      </div>
+      <div class="game-opt" onclick="selectOpt(this)">
+        <div class="opt-icon">🏆</div>
+        <div><h4>Tìm đối thủ ngẫu nhiên</h4><p>Xếp hạng ngang nhau · Online ngay</p></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px">
+      <button class="btn btn-outline" id="tc-1" onclick="selectTC(this)">⚡ 1 phút</button>
+      <button class="btn btn-outline" id="tc-3" onclick="selectTC(this)">🔥 3 phút</button>
+      <button class="btn btn-pink" id="tc-5" onclick="selectTC(this)" style="padding:9px 16px">⏰ 5 phút</button>
+      <button class="btn btn-outline" id="tc-10" onclick="selectTC(this)">🕐 10 phút</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-pink btn-lg" onclick="startGame()">🌸 Bắt đầu chơi!</button>
+      <button class="btn btn-outline" onclick="closeModal('newgame')">Hủy</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-resign">
+  <div class="modal">
+    <div class="modal-emoji">🏳️</div>
+    <h2>Xác nhận thua cuộc?</h2>
+    <p>Bạn có chắc muốn nhận thua không? Đừng bỏ cuộc sớm nhé! 💪</p>
+    <div class="modal-actions">
+      <button class="btn btn-pink" onclick="resignGame()">Xác nhận thua</button>
+      <button class="btn btn-outline" onclick="closeModal('resign')">Tiếp tục chơi!</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-draw">
+  <div class="modal">
+    <div class="modal-emoji">🤝</div>
+    <h2>Đề nghị hòa cờ</h2>
+    <p>Gửi đề nghị hòa đến đối thủ. Họ có thể chấp nhận hoặc từ chối nhé 🌸</p>
+    <div class="modal-actions">
+      <button class="btn btn-pink" onclick="closeModal('draw');showToast('Đã gửi đề nghị hòa! 🤝')">Gửi đề nghị</button>
+      <button class="btn btn-outline" onclick="closeModal('draw')">Hủy</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-replay">
+  <div class="modal">
+    <div class="modal-emoji">🔍</div>
+    <h2>Xem lại trận đấu</h2>
+    <p>Phân tích ván cờ của bạn bằng AI Sanrio — phát hiện sai lầm và học từ chúng! ✨</p>
+    <div style="background:var(--pk1);border-radius:14px;padding:16px;margin-bottom:20px;text-align:left">
+      <div style="font-size:13px;font-weight:700;color:var(--pk5);margin-bottom:10px">📊 Phân tích AI:</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.7">
+        ✅ <b>Khai cuộc tốt</b> — kiểm soát trung tâm (nước 1-6)<br>
+        ⚠️ <b>Sai lầm nước 14</b> — để hở cánh Vua, nên nhập thành ngay<br>
+        ❌ <b>Blunder nước 21</b> — mất Xe miễn phí! Kuromi đã trừng phạt<br>
+        💡 <b>Gợi ý</b> — học bài "Bảo vệ Vua" để cải thiện
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-pink" onclick="closeModal('replay');goPage('learn')">📚 Học cải thiện</button>
+      <button class="btn btn-outline" onclick="closeModal('replay')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-winner">
+  <div class="modal">
+    <div class="modal-emoji" id="winner-emoji">🎉</div>
+    <h2 id="winner-title">Bạn đã thắng!</h2>
+    <p id="winner-msg">Tuyệt vời! Chiến lược của bạn thật xuất sắc 🌸</p>
+    <div class="modal-actions">
+      <button class="btn btn-pink" onclick="closeModal('winner');openModal('newgame')">Ván mới 🎮</button>
+      <button class="btn btn-outline" onclick="closeModal('winner');openModal('replay')">Xem lại 🔍</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-lesson">
+  <div class="modal">
+    <div class="modal-emoji">📖</div>
+    <h2 id="lesson-title">Bài học</h2>
+    <p id="lesson-desc">Nội dung bài học sẽ hiển thị ở đây.</p>
+    <div style="background:var(--pk1);border-radius:14px;padding:16px;margin-bottom:20px;text-align:left">
+      <div style="font-size:13px;font-weight:700;color:var(--pk5);margin-bottom:8px">🐱 Mẹo từ Hello Kitty:</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.7">Hãy kiên nhẫn và suy nghĩ trước khi đi. Mỗi nước cờ đều có hệ quả! Luyện tập hàng ngày sẽ giúp bạn tiến bộ nhanh thôi 🌸</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-pink" onclick="closeModal('lesson');goPage('game')">Thực hành ngay 🎮</button>
+      <button class="btn btn-outline" onclick="closeModal('lesson')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PIECES={wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟'};
+
+let board=[
+  ['bR','bN','bB','bQ','bK','bB','bN','bR'],
+  ['bP','bP','bP','bP','bP','bP','bP','bP'],
+  [null,null,null,null,null,null,null,null],
+  [null,null,null,null,null,null,null,null],
+  [null,null,null,null,null,null,null,null],
+  [null,null,null,null,null,null,null,null],
+  ['wP','wP','wP','wP','wP','wP','wP','wP'],
+  ['wR','wN','wB','wQ','wK','wB','wN','wR'],
+];
+let selected=null,turn='w',moveHistory=[],capW=[],capB=[],flipped=false,gameActive=false;
+let wTime=300,bTime=300,timerInterval=null;
+
+function initBoard(){
+  const colLabels=document.getElementById('col-labels');
+  const cols=flipped?['h','g','f','e','d','c','b','a']:['a','b','c','d','e','f','g','h'];
+  colLabels.innerHTML='<div style="width:24px"></div>'+cols.map(c=>`<div class="board-label">${c}</div>`).join('');
+  const rowsEl=document.getElementById('board-rows');
+  rowsEl.innerHTML='';
+  const rows=flipped?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
+  rows.forEach(r=>{
+    const rowDiv=document.createElement('div');rowDiv.className='board-row';
+    const numEl=document.createElement('div');numEl.className='board-row-num';
+    numEl.textContent=r+1;rowDiv.appendChild(numEl);
+    const gridDiv=document.createElement('div');gridDiv.className='board-grid';gridDiv.id=`row-${r}`;
+    const rowCols=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
+    rowCols.forEach(c=>{
+      const sq=document.createElement('div');
+      sq.className='sq '+((r+c)%2===0?'dark':'light');
+      sq.dataset.r=r;sq.dataset.c=c;
+      sq.onclick=()=>handleClick(r,c);
+      const p=board[r][c];
+      if(p){const ps=document.createElement('span');ps.className='piece';ps.textContent=PIECES[p];sq.appendChild(ps);}
+      gridDiv.appendChild(sq);
+    });
+    rowDiv.appendChild(gridDiv);rowsEl.appendChild(rowDiv);
+  });
+}
+
+function getSq(r,c){return document.querySelector(`.sq[data-r="${r}"][data-c="${c}"]`)}
+
+function handleClick(r,c){
+  if(!gameActive)return;
+  const p=board[r][c];
+  if(selected){
+    const [sr,sc]=selected;
+    if(sr===r&&sc===c){clearSel();return;}
+    if(p&&p[0]===turn){clearSel();selectPiece(r,c);return;}
+    if(isValidMove(sr,sc,r,c)){doMove(sr,sc,r,c);}
+    else{clearSel();}
+  } else if(p&&p[0]===turn){selectPiece(r,c);}
+}
+
+function selectPiece(r,c){
+  selected=[r,c];
+  const sq=getSq(r,c);if(sq)sq.classList.add('selected');
+  showValid(r,c);
+}
+
+function clearSel(){
+  if(selected){const sq=getSq(selected[0],selected[1]);if(sq)sq.classList.remove('selected');}
+  document.querySelectorAll('.sq').forEach(s=>{s.classList.remove('valid-move','valid-capture');});
+  selected=null;
+}
+
+function showValid(r,c){
+  for(let tr=0;tr<8;tr++)for(let tc=0;tc<8;tc++){
+    if(isValidMove(r,c,tr,tc)){
+      const sq=getSq(tr,tc);if(!sq)continue;
+      if(board[tr][tc])sq.classList.add('valid-capture');
+      else sq.classList.add('valid-move');
+    }
+  }
+}
+
+function isValidMove(r,c,tr,tc){
+  const p=board[r][c];if(!p)return false;
+  const tp=board[tr][tc];if(tp&&tp[0]===p[0])return false;
+  const dr=tr-r,dc=tc-c;const adr=Math.abs(dr),adc=Math.abs(dc);
+  const type=p[1];
+  if(type==='P'){
+    const dir=p[0]==='w'?-1:1;
+    if(dc===0&&dr===dir&&!board[tr][tc])return true;
+    if(dc===0&&dr===2*dir&&r===(p[0]==='w'?6:1)&&!board[r+dir][c]&&!board[tr][tc])return true;
+    if(adc===1&&dr===dir&&tp)return true;
+    return false;
+  }
+  if(type==='N')return(adr===2&&adc===1)||(adr===1&&adc===2);
+  if(type==='K')return adr<=1&&adc<=1;
+  if(type==='R')return(dr===0||dc===0)&&!isBlocked(r,c,tr,tc);
+  if(type==='B')return adr===adc&&!isBlocked(r,c,tr,tc);
+  if(type==='Q')return((dr===0||dc===0)||adr===adc)&&!isBlocked(r,c,tr,tc);
+  return false;
+}
+
+function isBlocked(r,c,tr,tc){
+  const dr=Math.sign(tr-r),dc=Math.sign(tc-c);
+  let cr=r+dr,cc=c+dc;
+  while(cr!==tr||cc!==tc){if(board[cr][cc])return true;cr+=dr;cc+=dc;}
+  return false;
+}
+
+function doMove(r,c,tr,tc){
+  const p=board[r][c],cap=board[tr][tc];
+  if(cap){
+    if(cap[0]==='w')capW.push(cap);else capB.push(cap);
+    updateCaptured();
+  }
+  if(p[1]==='P'&&(tr===0||tr===7))board[tr][tc]='wQ'.replace('w',p[0]);
+  else board[tr][tc]=p;
+  board[r][c]=null;
+  const idx=moveHistory.length;
+  const cols=['a','b','c','d','e','f','g','h'];
+  moveHistory.push(`${cols[c]}${r+1}${cols[tc]}${tr+1}`);
+  clearSel();initBoard();
+  getSq(r,c)?.classList.add('last-move');
+  getSq(tr,tc)?.classList.add('last-move');
+  turn=turn==='w'?'b':'w';
+  document.getElementById('turn-info').textContent=turn==='w'?'Trắng (Bạn)':'Đen (Kuromi)';
+  document.getElementById('move-count').textContent=Math.ceil(moveHistory.length/2);
+  updateMoveList();
+  document.getElementById('eval-fill').style.width=(40+Math.random()*20)+'%';
+  if(cap&&cap[1]==='K'){endGame(cap[0]==='w'?'black':'white');}
+}
+
+function updateCaptured(){
+  document.getElementById('cap-white').innerHTML=capW.map(p=>`<span class="cap-piece">${PIECES[p]}</span>`).join('');
+  document.getElementById('cap-black').innerHTML=capB.map(p=>`<span class="cap-piece">${PIECES[p]}</span>`).join('');
+}
+
+function updateMoveList(){
+  const ml=document.getElementById('move-list');
+  if(moveHistory.length===0){ml.innerHTML='<div style="text-align:center;color:var(--text3);font-size:13px;padding:20px 0">Chưa có nước đi nào.</div>';return;}
+  let html='';
+  for(let i=0;i<moveHistory.length;i+=2){
+    const n=Math.floor(i/2)+1;
+    html+=`<div class="move-row"><span class="move-num">${n}.</span><span class="move-item${i===moveHistory.length-2?' current':''}">${moveHistory[i]}</span>${moveHistory[i+1]?`<span class="move-item${i+1===moveHistory.length-1?' current':''}">${moveHistory[i+1]}</span>`:''}</div>`;
+  }
+  ml.innerHTML=html;ml.scrollTop=ml.scrollHeight;
+}
+
+function flipBoard(){flipped=!flipped;initBoard();}
+
+function undoMove(){
+  if(moveHistory.length===0||!gameActive)return;
+  moveHistory.pop();if(turn==='b'&&moveHistory.length>0){moveHistory.pop();}
+  board=[
+    ['bR','bN','bB','bQ','bK','bB','bN','bR'],['bP','bP','bP','bP','bP','bP','bP','bP'],
+    [null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],
+    [null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],
+    ['wP','wP','wP','wP','wP','wP','wP','wP'],['wR','wN','wB','wQ','wK','wB','wN','wR'],
+  ];
+  moveHistory.forEach((mv,i)=>{
+    const cols=['a','b','c','d','e','f','g','h'];
+    const c=cols.indexOf(mv[0]),r=parseInt(mv[1])-1,tc=cols.indexOf(mv[2]),tr=parseInt(mv[3])-1;
+    const p=board[r][c];if(p){board[tr][tc]=p;board[r][c]=null;}
+  });
+  turn='w';capW=[];capB=[];
+  initBoard();updateMoveList();updateCaptured();
+  document.getElementById('turn-info').textContent='Trắng (Bạn)';
+  showToast('Đã hoàn tác nước đi ↩');
+}
+
+function endGame(winner){
+  gameActive=false;clearInterval(timerInterval);
+  document.getElementById('winner-emoji').textContent=winner==='white'?'🎉':'💔';
+  document.getElementById('winner-title').textContent=winner==='white'?'Bạn đã thắng! 🎀':'Kuromi thắng!';
+  document.getElementById('winner-msg').textContent=winner==='white'?'Tuyệt vời! Bạn đã chiếu hết đối thủ! 🌸':'Đừng nản lòng! Xem lại trận đấu để học hỏi nhé 💪';
+  setTimeout(()=>openModal('winner'),400);
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(!gameActive)return;
+    if(turn==='w'){wTime--;if(wTime<=0){endGame('black');return;}}
+    else{bTime--;if(bTime<=0){endGame('white');return;}}
+    updateTimers();
+  },1000);
+}
+
+function updateTimers(){
+  const fmt=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
+  const wEl=document.getElementById('t-white'),bEl=document.getElementById('t-black');
+  wEl.textContent=fmt(wTime);bEl.textContent=fmt(bTime);
+  wEl.classList.toggle('low',wTime<=30);bEl.classList.toggle('low',bTime<=30);
+}
+
+function analyzGame(){
+  const hb=document.getElementById('hint-box');
+  hb.style.display='block';
+  hb.innerHTML='🐱 <b>AI phân tích:</b> Vị trí hiện tại cân bằng. Hãy tập trung phát triển quân và bảo vệ Vua! Thử nhập thành nếu chưa làm 🌸';
+  showToast('Đang phân tích ván cờ... 🔍');
+}
+
+function goPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('pg-'+id);if(pg)pg.classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  else{
+    const links=document.querySelectorAll('.nav-link');
+    const map={home:0,game:1,learn:2,results:3,profile:4};
+    if(map[id]!==undefined)links[map[id]]?.classList.add('active');
+  }
+  closeAllModals();
+}
+
+function openModal(id){
+  closeAllModals();
+  const m=document.getElementById('modal-'+id);if(m)m.classList.add('open');
+}
+function closeModal(id){const m=document.getElementById('modal-'+id);if(m)m.classList.remove('open');}
+function closeAllModals(){document.querySelectorAll('.modal-bg').forEach(m=>m.classList.remove('open'));}
+
+document.querySelectorAll('.modal-bg').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});});
+
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function selectOpt(el){document.querySelectorAll('.game-opt').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');}
+function selectTC(el){
+  document.querySelectorAll('#modal-newgame .btn').forEach(b=>{b.className='btn btn-outline';});
+  el.className='btn btn-pink';el.style.padding='9px 16px';
+}
+
+function startGame(){
+  const tcMap={'tc-1':60,'tc-3':180,'tc-5':300,'tc-10':600};
+  const tc=document.querySelector('#modal-newgame .btn-pink');
+  if(tc){const val=tcMap[tc.id]||300;wTime=val;bTime=val;}
+  closeAllModals();goPage('game');
+  board=[
+    ['bR','bN','bB','bQ','bK','bB','bN','bR'],['bP','bP','bP','bP','bP','bP','bP','bP'],
+    [null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],
+    [null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],
+    ['wP','wP','wP','wP','wP','wP','wP','wP'],['wR','wN','wB','wQ','wK','wB','wN','wR'],
+  ];
+  turn='w';selected=null;moveHistory=[];capW=[];capB=[];gameActive=true;
+  initBoard();updateMoveList();updateCaptured();updateTimers();startTimer();
+  document.getElementById('eval-fill').style.width='50%';
+  document.getElementById('hint-box').style.display='none';
+  showToast('Ván cờ bắt đầu! Chúc bạn may mắn 🌸');
+}
+
+function resignGame(){
+  closeModal('resign');
+  gameActive=false;clearInterval(timerInterval);
+  openModal('winner');
+  document.getElementById('winner-emoji').textContent='🏳️';
+  document.getElementById('winner-title').textContent='Bạn đã thua cuộc';
+  document.getElementById('winner-msg').textContent='Đừng nản lòng! Xem lại trận đấu và học từ sai lầm nhé 💕';
+}
+
+function chooseMascot(m){const names={kitty:'Hello Kitty 🐱',cinna:'Cinnamoroll ☁️',melody:'My Melody 🐰',kuromi:'Kuromi 🖤',pompom:'Pompompurin 🐶'};showToast(`Đã chọn ${names[m]} làm linh vật! 🎀`);}
+function openLesson(title){document.getElementById('lesson-title').textContent=title;document.getElementById('lesson-desc').textContent=`Bài học về "${title}" sẽ giúp bạn hiểu sâu hơn về cờ vua. Hãy tập trung và thực hành thật nhiều nhé! ✨`;openModal('lesson');}
+
+initBoard();
+</script>
